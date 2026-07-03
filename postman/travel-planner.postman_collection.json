@@ -1,0 +1,209 @@
+{
+  "info": {
+    "_postman_id": "6a4e2c52-5f9d-45ee-91a2-travelplanner",
+    "name": "Travel Planner API",
+    "description": "Collection covering project CRUD, project-place CRUD, and Art Institute search helper endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "projectId",
+      "value": "1"
+    },
+    {
+      "key": "placeId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "Search Art Institute Artworks",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/artworks/search?q=monet&page=1&limit=10",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "artworks", "search"],
+          "query": [
+            {"key": "q", "value": "monet"},
+            {"key": "page", "value": "1"},
+            {"key": "limit", "value": "10"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "Create Project With Places",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Chicago art weekend\",\n  \"description\": \"A short museum-focused trip\",\n  \"start_date\": \"2026-09-12\",\n  \"places\": [\n    {\n      \"external_id\": \"129884\",\n      \"notes\": \"Start here\"\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/projects",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "projects"]
+        }
+      }
+    },
+    {
+      "name": "List Projects",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/projects?page=1&size=20",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "projects"],
+          "query": [
+            {"key": "page", "value": "1"},
+            {"key": "size", "value": "20"},
+            {"key": "status", "value": "active", "disabled": true},
+            {"key": "search", "value": "Chicago", "disabled": true}
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Project",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/projects/{{projectId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "projects", "{{projectId}}"]
+        }
+      }
+    },
+    {
+      "name": "Update Project",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Updated Chicago trip\",\n  \"description\": \"Updated notes\",\n  \"start_date\": \"2026-09-13\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/projects/{{projectId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "projects", "{{projectId}}"]
+        }
+      }
+    },
+    {
+      "name": "Delete Project",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/projects/{{projectId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "projects", "{{projectId}}"]
+        }
+      }
+    },
+    {
+      "name": "Add Place To Project",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"external_id\": \"27992\",\n  \"notes\": \"See in the afternoon\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/projects/{{projectId}}/places",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "projects", "{{projectId}}", "places"]
+        }
+      }
+    },
+    {
+      "name": "List Project Places",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/projects/{{projectId}}/places?page=1&size=20",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "projects", "{{projectId}}", "places"],
+          "query": [
+            {"key": "page", "value": "1"},
+            {"key": "size", "value": "20"},
+            {"key": "visited", "value": "false", "disabled": true}
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Project Place",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/projects/{{projectId}}/places/{{placeId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "projects", "{{projectId}}", "places", "{{placeId}}"]
+        }
+      }
+    },
+    {
+      "name": "Update Project Place",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"notes\": \"Visited after lunch\",\n  \"visited\": true\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/projects/{{projectId}}/places/{{placeId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "projects", "{{projectId}}", "places", "{{placeId}}"]
+        }
+      }
+    }
+  ]
+}
+

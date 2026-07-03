@@ -1,0 +1,14 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: sqlite:////app/data/travel_planner.db
+      ARTIC_CACHE_TTL_SECONDS: "3600"
+    volumes:
+      - travel_planner_data:/app/data
+
+volumes:
+  travel_planner_data:
+
